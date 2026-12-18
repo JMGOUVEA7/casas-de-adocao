@@ -35,31 +35,31 @@ export default function Inicio() {
     </View>
 
 
-    <View style={estilos.viewCartao}>
+    <View style={estilos.numeros}>
       <Cartao style={estilos.cartaoResumo}>
-        <Text style={estilos.numero}>
+        <Text style={[estilos.valor, { color: cores.primaria }]}>
           {resumo.casas}
         </Text>  
-        <Text style={estilos.rotulo}>
+        <Text style={[estilos.rotulo, { color: cores.textoSuave }]}>
           casas
         </Text> 
       </Cartao>
 
       <Cartao style={estilos.cartaoResumo}>
-        <Text style={estilos.numero}>
+        <Text style={[estilos.valor, { color: cores.primaria }]}>
           {resumo.cidades}
         </Text>  
-        <Text style={estilos.rotulo}>
+        <Text style={[estilos.rotulo, { color: cores.textoSuave }]}>
           cidades
         </Text> 
       </Cartao>
 
 
       <Cartao style={estilos.cartaoResumo}>
-        <Text style={estilos.numero}>
+        <Text style={[estilos.valor, { color: cores.primaria }]}>
           {resumo.vagas}
         </Text>  
-        <Text style={estilos.rotulo}>
+        <Text style={[estilos.rotulo, { color: cores.textoSuave }]}>
           vagas
         </Text> 
       </Cartao>
@@ -94,8 +94,8 @@ const estilos = StyleSheet.create({
   nome: { fontSize: fonte.corpo, fontWeight: 'bold' },
   detalhe: { fontSize: fonte.pequena },
 
-  viewCartao: {flexDirection: 'row', espaco: 8},
+  numeros: {flexDirection: 'row', gap: espaco.sm},
   cartaoResumo: {flex: 1, alignItems: 'center'},
-  numero: {fonte: 28, fontWeight: 'bold'},
-  rotulo: {fonte: 13},
+  valor: {fontSize: fonte.destaque, fontWeight: 'bold'},
+  rotulo: {fontSize: fonte.pequena},
 });
