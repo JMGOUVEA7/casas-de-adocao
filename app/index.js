@@ -7,11 +7,12 @@
 //   E37 (etapa 5)  o toque no cartão abre o Detalhe; este arquivo vai para app/(abas)/
 //   E38 (etapa 6)  o botão Cadastrar casa
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
-import { StyleSheet, Text, View } from 'react-native';
-import { Badge, BotaoIcone, Cartao, Tela } from '@/components/ui';
+import { Alert, StyleSheet, Text, View } from 'react-native';
+import {BotaoIcone, Cartao, Tela } from '@/components/ui';
 import { casas } from '@/data/casas';
 import { resumoDasCasas } from '@/utils';
-import { espaco, fonte, raio, useTema } from '@/theme';
+import { espaco, fonte, useTema } from '@/theme';
+import CartaoCasa from '@/components/CartaoCasa';
 
 
 export default function Inicio() {
@@ -65,18 +66,12 @@ export default function Inicio() {
       </Cartao>
     </View>
 
-
     {casas.map((casa) => (
-      <Cartao key={casa.id} style={estilos.cartao}>
-        <View style={[estilos.foto, { backgroundColor: cores.borda }]} />
-        <View style={estilos.textos}>
-          <Text style={[estilos.nome, { color: cores.texto }]}>{casa.nome}</Text>
-          <Text style={[estilos.detalhe, { color: cores.textoSuave }]}>
-            {casa.bairro}, {casa.cidade}
-          </Text>
-          <Badge texto={`${casa.capacidade - casa.ocupacao} vagas`} />
-        </View>
-      </Cartao>
+      <CartaoCasa
+        key={casa.id}
+        casa={casa}
+        onPress={() => Alert.alert(casa.nome, `Visitas: ${casa.visitas}`)}
+      />
     ))}
 
   </Tela>
@@ -88,11 +83,6 @@ const estilos = StyleSheet.create({
   titulos: { flex: 1, gap: espaco.xs },
   titulo: { fontSize: fonte.titulo, fontWeight: 'bold' },
   subtitulo: { fontSize: fonte.corpo },
-  cartao: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
-  foto: { width: 72, height: 72, borderRadius: raio.sm, backgroundColor: '#e2dbd1' },
-  textos: { flex: 1, gap: espaco.xs },
-  nome: { fontSize: fonte.corpo, fontWeight: 'bold' },
-  detalhe: { fontSize: fonte.pequena },
 
   numeros: {flexDirection: 'row', gap: espaco.sm},
   cartaoResumo: {flex: 1, alignItems: 'center'},
