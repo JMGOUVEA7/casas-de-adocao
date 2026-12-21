@@ -7,74 +7,78 @@
 //   E37 (etapa 5)  o toque no cartão abre o Detalhe; este arquivo vai para app/(abas)/
 //   E38 (etapa 6)  o botão Cadastrar casa
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
-import { Alert, StyleSheet, Text, View } from 'react-native';
-import {BotaoIcone, Cartao, Tela } from '@/components/ui';
-import { casas } from '@/data/casas';
-import { resumoDasCasas } from '@/utils';
+import { useState } from 'react';
+import { Alert, StyleSheet, Text, View, FlatList } from 'react-native';
+import {BotaoIcone, Cartao, Tela, Campo, EstadoVazio } from '@/components/ui';
+import { useCasas } from '@/data/CasasContext';
+import { paraBusca, resumoDasCasas } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
 import CartaoCasa from '@/components/CartaoCasa';
 
 
 export default function Inicio() {
   const { cores, escuro, alternarTema } = useTema();
+  const { casas, atualizando, recarregar } = useCasas();
+  const [termo, setTermo] = useState('');
   const resumo = resumoDasCasas(casas);
+  const busca = paraBusca(termo);
+  const visiveis = casas.filter((casa) => paraBusca(casa.nome).includes(busca) 
+  || paraBusca(casa.bairro).includes(busca) 
+  || paraBusca(casa.cidade).includes(busca));
+
+  const topo = (
+    <View style={estilos.cabecalho}>
+      <View style={estilos.topo}>
+        <View style={estilos.titulos}>
+          <Text style={[estilos.titulo, { color: cores.texto }]}>Casas de adoção</Text>
+          <Text style={[estilos.subtitulo, { color: cores.textoSuave }]}>Adote perto de você</Text>
+        </View>
+        <View>
+          <Cartao/>
+        </View>
+        <BotaoIcone
+          icone={escuro ? 'sunny-outline' : 'moon-outline'}
+          rotulo={escuro ? 'Usar tema claro' : 'Usar tema escuro'}
+          onPress={alternarTema}
+        />
+        
+      </View>
+      <Campo
+          rotulo="Buscar casa"
+          icone="search-outline"
+          placeholder="Nome, bairro ou cidade"
+          value={termo}
+          onChangeText={setTermo}
+        />
+    </View>
+    
+  );
+
   return (
-    <Tela rolar>
-    <View style={estilos.topo}>
-      <View style={estilos.titulos}>
-        <Text style={[estilos.titulo, { color: cores.texto }]}>Casas de adoção</Text>
-        <Text style={[estilos.subtitulo, { color: cores.textoSuave }]}>Adote perto de você</Text>
-      </View>
-      <View>
-        <Cartao/>
-      </View>
-    <BotaoIcone
-      icone={escuro ? 'sunny-outline' : 'moon-outline'}
-      rotulo={escuro ? 'Usar tema claro' : 'Usar tema escuro'}
-      onPress={alternarTema}
-    />
-    </View>
-
-
-    <View style={estilos.numeros}>
-      <Cartao style={estilos.cartaoResumo}>
-        <Text style={[estilos.valor, { color: cores.primaria }]}>
-          {resumo.casas}
-        </Text>  
-        <Text style={[estilos.rotulo, { color: cores.textoSuave }]}>
-          casas
-        </Text> 
-      </Cartao>
-
-      <Cartao style={estilos.cartaoResumo}>
-        <Text style={[estilos.valor, { color: cores.primaria }]}>
-          {resumo.cidades}
-        </Text>  
-        <Text style={[estilos.rotulo, { color: cores.textoSuave }]}>
-          cidades
-        </Text> 
-      </Cartao>
-
-
-      <Cartao style={estilos.cartaoResumo}>
-        <Text style={[estilos.valor, { color: cores.primaria }]}>
-          {resumo.vagas}
-        </Text>  
-        <Text style={[estilos.rotulo, { color: cores.textoSuave }]}>
-          vagas
-        </Text> 
-      </Cartao>
-    </View>
-
-    {casas.map((casa) => (
-      <CartaoCasa
-        key={casa.id}
-        casa={casa}
-        onPress={() => Alert.alert(casa.nome, `Visitas: ${casa.visitas}`)}
+    <Tela>
+      <FlatList
+        data={visiveis}
+        keyExtractor={(casa) => String(casa.id)}
+        renderItem={({ item }) => (
+          <CartaoCasa
+            casa={item}
+            onPress={() => Alert.alert(item.nome, `Visitas: ${item.visitas}`)}
+          />
+        )}
+        ListHeaderComponent={topo}
+        ListEmptyComponent={
+          <EstadoVazio
+            titulo="Nenuma casa encontrada"
+            mensagem="Digite uma casa que existe" 
+            textoAcao='Limpar busca'
+            onAcao={() => setTermo('')}
+          />
+        }
+        refreshing={atualizando}
+        onRefresh={recarregar}
+        contentContainerStyle={estilos.lista}
       />
-    ))}
-
-  </Tela>
+    </Tela>
   );
 }
 
@@ -88,4 +92,7 @@ const estilos = StyleSheet.create({
   cartaoResumo: {flex: 1, alignItems: 'center'},
   valor: {fontSize: fonte.destaque, fontWeight: 'bold'},
   rotulo: {fontSize: fonte.pequena},
+
+  lista: { gap: espaco.md, paddingBottom: espaco.xl },
+  cabecalho: { gap: espaco.md },
 });
