@@ -8,11 +8,12 @@
 //   E38 (etapa 6)  o botão Cadastrar casa
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, View, FlatList } from 'react-native';
+import { StyleSheet, Text, View, FlatList } from 'react-native';
 import {BotaoIcone, Cartao, Tela, Campo, EstadoVazio } from '@/components/ui';
 import { useCasas } from '@/data/CasasContext';
 import { paraBusca, resumoDasCasas } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
+import { router } from 'expo-router';
 import CartaoCasa from '@/components/CartaoCasa';
 
 
@@ -62,9 +63,10 @@ export default function Inicio() {
         renderItem={({ item }) => (
           <CartaoCasa
             casa={item}
-            onPress={() => Alert.alert(item.nome, `Visitas: ${item.visitas}`)}
+            onPress={() => router.push('/casa/' + item.id)}
           />
         )}
+
         ListHeaderComponent={topo}
         ListEmptyComponent={
           <EstadoVazio

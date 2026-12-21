@@ -11,7 +11,7 @@ import { espaco, fonte, raio, useTema } from '@/theme';
 
 export default function CartaoCasa({ casa, onPress }) {
   const { cores } = useTema();
-const livres = casa.capacidade - casa.ocupacao;
+  const livres = casa.capacidade - casa.ocupacao;
 
   let selo = `${livres} vagas`;
   let tom = 'sucesso';
