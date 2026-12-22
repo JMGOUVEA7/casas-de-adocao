@@ -9,7 +9,7 @@
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
 import { useState } from 'react';
 import { StyleSheet, Text, View, FlatList } from 'react-native';
-import {BotaoIcone, Cartao, Tela, Campo, EstadoVazio } from '@/components/ui';
+import {BotaoIcone, Cartao, Tela, Campo, EstadoVazio, Botao } from '@/components/ui';
 import { useCasas } from '@/data/CasasContext';
 import { paraBusca, resumoDasCasas } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
@@ -42,8 +42,11 @@ export default function Inicio() {
           rotulo={escuro ? 'Usar tema claro' : 'Usar tema escuro'}
           onPress={alternarTema}
         />
-        
       </View>
+
+      <Botao titulo="Cadastrar casa" icone="add" onPress={() => router.push('/cadastro')} />
+
+
       <Campo
           rotulo="Buscar casa"
           icone="search-outline"
