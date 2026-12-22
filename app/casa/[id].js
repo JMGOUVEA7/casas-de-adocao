@@ -3,7 +3,7 @@ import { Stack, useLocalSearchParams, Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { EstadoVazio, Tela, Cartao, LinhaInfo } from '@/components/ui';
 import { useCasas } from '@/data/CasasContext';
-import { fonte, raio, useTema } from '@/theme';
+import { fonte, raio, useTema, espaco } from '@/theme';
 
 export default function Detalhe() {
     const { id } = useLocalSearchParams();
@@ -29,7 +29,13 @@ export default function Detalhe() {
     <Tela rolar comCabecalho>
         <Stack.Title>{casa.nome}</Stack.Title>
         {casa.foto ? (
-            <Image source={{ uri: casa.foto }} style={estilos.foto} />
+            <Image
+                source={{ uri: casa.foto }}
+                style={estilos.foto}
+                accessible
+                accessibilityLabel={`Foto da casa ${casa.nome}`}
+            />
+
         ) : (
             <View style={[estilos.foto, estilos.semFoto, { backgroundColor: cores.borda }]}>
                 <Ionicons name="paw" size={64} color={cores.textoSuave} />
@@ -55,6 +61,7 @@ export default function Detalhe() {
                 <Link
                 key={item.id} 
                 href={{ pathname: '/casa/[id]', params: { id: String(item.id) } }}
+                style={estilos.link}
                 push
                 >
                     {item.nome}
@@ -72,4 +79,5 @@ const estilos = StyleSheet.create({
     foto: { width: '100%', height: 220, borderRadius: raio.md },
     semFoto: { alignItems: 'center', justifyContent: 'center' },
     descricao: { fontSize: fonte.corpo },
+    link: { minHeight: 44, fontSize: fonte.corpo, fontWeight: 'bold', paddingVertical: espaco.sm },
 });

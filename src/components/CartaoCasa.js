@@ -28,7 +28,14 @@ export default function CartaoCasa({ casa, onPress }) {
   }
 
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => (pressed ? estilos.apertado : null)}>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${casa.nome}, ${casa.bairro}, ${casa.cidade}. ${casa.aceita}. ${selo}`}
+      accessibilityHint="Abre os detalhes da casa"
+      style={({ pressed }) => (pressed ? estilos.apertado : null)}
+    >
+
       <Cartao style={estilos.cartao}>
         {casa.foto ? (
           <Image source={{ uri: casa.foto }} style={estilos.foto} />
