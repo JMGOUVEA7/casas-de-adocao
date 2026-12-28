@@ -72,7 +72,7 @@ export default function Inicio() {
     
     : <EstadoVazio
       titulo="Nenuma casa encontrada"
-      mensagem="Digite uma casa que existe" 
+      mensagem= {`Nada com "${termo}". Tente outro nome, bairro ou cidade.`}
       textoAcao='Limpar busca'
       onAcao={() => setTermo('')}
     /> ;
